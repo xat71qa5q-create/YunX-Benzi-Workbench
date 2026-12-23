@@ -18,7 +18,7 @@
 
 ## Supabase 初始化
 
-1. 在 Supabase SQL Editor 执行 [`supabase/schema.sql`](supabase/schema.sql)。它会创建表、RLS 策略、`library` / `submissions` 存储桶，并写入默认 Tag 库记录。
+1. 在 Supabase SQL Editor 执行 [`supabase/schema.sql`](supabase/schema.sql)。它会创建表、RLS 策略、`library` / `submissions` 存储桶，并写入默认 Tag 库记录。如果只需要单独配置文件与图片的 Storage 桶和访问策略，可执行 [`supabase/storage.sql`](supabase/storage.sql)（需先有 `schema.sql` 中的 `public.is_admin()`）。
 2. 在 Supabase 控制台 **Authentication → Users → Add user** 创建一个管理员邮箱/密码（建议自动确认邮箱）。
 3. 在 SQL Editor 把该用户加入管理员名单：
 
@@ -85,6 +85,7 @@ pnpm preview:cloud    # 预览已构建的静态站点
 - `src/api.ts`：云端数据层（Supabase Auth / Postgres / Storage）。
 - `src/supabase.ts`：浏览器 Supabase 客户端，仅使用 public key。
 - `supabase/schema.sql`：可重复执行的表结构、RLS 策略与存储桶初始化。
+- `supabase/storage.sql`：只包含 `library` / `submissions` 两个 Storage 桶、50MB 限制与对应的 `storage.objects` RLS 策略。
 - `server/`、`scripts/smoke-test.mjs`：旧本地 Express 版本保留参考，云端构建不会打包它们。
 
 ## 许可
