@@ -41,7 +41,7 @@ export function BookCard({ book, onOpen, onMove, canManage = true }: BookCardPro
       >
         <span className="book-cover">
           {cover ? (
-            <img src={fileUrl(cover.id)} alt={`${book.title} 封面`} loading="lazy" />
+            <img src={fileUrl(cover)} alt={`${book.title} 封面`} loading="lazy" />
           ) : (
             <CoverPlaceholder title={book.title} />
           )}

@@ -241,7 +241,7 @@ export function BookDetailModal({
         <div className="detail-visual">
           <div className="detail-cover">
             {cover ? (
-              <img src={fileUrl(cover.id)} alt={`${book.title} 封面`} />
+              <img src={fileUrl(cover)} alt={`${book.title} 封面`} />
             ) : (
               <CoverPlaceholder title={title.trim() || book.title} className="detail-cover-placeholder" />
             )}
@@ -462,12 +462,12 @@ export function BookDetailModal({
                           <div className={cx('detail-image-tile', isCover && 'is-cover')} key={file.id}>
                             <a
                               className="detail-image-open"
-                              href={fileUrl(file.id)}
+                              href={fileUrl(file)}
                               target="_blank"
                               rel="noreferrer"
                               title="在新标签页查看原图"
                             >
-                              <img src={fileUrl(file.id)} alt={file.name} loading="lazy" />
+                              <img src={fileUrl(file)} alt={file.name} loading="lazy" />
                             </a>
                             {isCover && <span className="detail-cover-ribbon">封面</span>}
                             {canEdit && <div className="detail-tile-actions">
@@ -526,7 +526,7 @@ export function BookDetailModal({
                             </div>
                             <a
                               className="detail-file-action"
-                              href={fileUrl(file.id)}
+                              href={fileUrl(file)}
                               download={file.name}
                               title="下载原文件"
                               aria-label={`下载 ${file.name}`}

@@ -392,7 +392,7 @@ export function SubmissionModal({ onClose, onSubmitted }: SubmissionModalProps) 
           <footer className="modal-foot submission-foot">
             <span className="modal-foot-note">
               {drafts.length > 0
-                ? `将投递 ${drafts.length} 个文件 · ${formatBytes(totalSize)} · 单个文件最大 500MB`
+                ? `将投递 ${drafts.length} 个文件 · ${formatBytes(totalSize)} · 单个文件最大 50MB（Supabase Free）`
                 : '链接、图片、文件，至少投一样就可以；也可以只给管理员留言。'}
             </span>
             <div className="modal-foot-actions">

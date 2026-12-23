@@ -273,7 +273,7 @@ export function CreateBookModal({ initialStatus, initialFiles, onClose, onCreate
                       : '把图片和文件拖到这里'}
                 </span>
                 <span className="dropzone-sub">或点击选择 · 支持一次选多个</span>
-                <span className="dropzone-hint">图片会成为封面候选 · 单个文件最大 500MB</span>
+                <span className="dropzone-hint">图片会成为封面候选 · 单个文件最大 50MB（Supabase Free）</span>
               </button>
               <input
                 ref={inputRef}

@@ -9,14 +9,17 @@
     "node": ">=20.19.0"
   },
   "scripts": {
-    "dev": "node server/index.mjs --dev",
-    "build": "tsc --noEmit && vite build",
-    "start": "node server/index.mjs",
-    "test:smoke": "node scripts/smoke-test.mjs"
+    "dev": "vite --mode supabase",
+    "build": "tsc --noEmit && vite build --mode supabase",
+    "build:cloud": "tsc --noEmit && vite build --mode supabase",
+    "preview": "vite preview --host 127.0.0.1 --port 5181 --strictPort",
+    "preview:cloud": "vite preview --host 127.0.0.1 --port 5181 --strictPort",
+    "start": "node server/index.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-sc": "5.3.2",
     "@fontsource-variable/noto-serif-sc": "5.3.2",
+    "@supabase/supabase-js": "^2.121.0",
     "express": "5.3.0",
     "lucide-react": "1.96.0",
     "multer": "2.5.0",

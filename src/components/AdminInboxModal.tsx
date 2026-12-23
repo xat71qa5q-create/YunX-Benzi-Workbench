@@ -189,7 +189,7 @@ export function AdminInboxModal({
                           {file.kind === 'image' ? (
                             <img
                               className="inbox-thumb"
-                              src={submissionFileUrl(submission.id, file.id)}
+                              src={submissionFileUrl(file)}
                               alt={file.name}
                               loading="lazy"
                             />
@@ -208,7 +208,7 @@ export function AdminInboxModal({
                           </div>
                           <a
                             className="inbox-file-download"
-                            href={submissionFileUrl(submission.id, file.id)}
+                            href={submissionFileUrl(file, true)}
                             target="_blank"
                             rel="noreferrer"
                             title={file.kind === 'image' ? '查看原图' : '下载原文件'}

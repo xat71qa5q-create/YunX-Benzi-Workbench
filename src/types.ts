@@ -9,6 +9,9 @@ export interface StoredFile {
   size: number;
   kind: 'image' | 'file';
   createdAt: string;
+  /** Short-lived URLs attached by the cloud API for private submission files. */
+  signedUrl?: string;
+  downloadUrl?: string;
 }
 
 export interface Book {
